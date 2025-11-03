@@ -52,8 +52,8 @@ Edit `k8s/deployment.yaml` to match your application:
 Create and push a tag to trigger the deployment:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag kavida-v18.2.0
+git push origin kavida-v18.2.0
 ```
 
 The workflow will:
@@ -65,8 +65,7 @@ The workflow will:
 ## Workflow Details
 
 The GitHub Actions workflow (`deploy-on-tag.yaml`) triggers on:
-- Tags matching pattern `v*.*.*` (e.g., v1.0.0, v2.1.3)
-- Or any tag if you use `*` pattern
+- Tags matching pattern `kavida-v*.*.*` (e.g., kavida-v18.2.0, kavida-v19.1.5)
 
 ## Manual Deployment
 
@@ -74,7 +73,7 @@ You can also deploy manually using kubectl:
 
 ```bash
 # Replace placeholders
-sed -i "s|{{IMAGE_TAG}}|v1.0.0|g" k8s/deployment.yaml
+sed -i "s|{{IMAGE_TAG}}|kavida-v18.2.0|g" k8s/deployment.yaml
 sed -i "s|{{IMAGE_NAME}}|your-app-name|g" k8s/deployment.yaml
 sed -i "s|{{IMAGE_REGISTRY}}|ghcr.io|g" k8s/deployment.yaml
 
